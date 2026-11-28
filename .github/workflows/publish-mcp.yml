@@ -8,13 +8,9 @@ concurrency:
   group: publish-mcp
   cancel-in-progress: false
 
-# Exception volontaire à la règle CI WeAdU du 24/10/2026 (Jeff) : seuls les jobs
-# test/publish de ce workflow utilisent ubuntu-latest (accès npm/MCP registry fiable).
-# Tous les autres workflows du dépôt restent sur [self-hosted, weadu-automation].
-
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, weadu-automation]
     permissions:
       contents: read
     steps:
@@ -35,7 +31,7 @@ jobs:
 
   publish:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, weadu-automation]
     permissions:
       contents: read
     steps:
